@@ -56,6 +56,12 @@ We write several small C test programs to verify ASan’s capabilities, covering
 2. `test_heap_overflow.c` — heap‑buffer‑overflow
 3. `test_stack_overflow.c` — stack‑buffer‑overflow
 4. `test_global_overflow.c` — global‑buffer‑overflow
+## Compile & Run
+```bash
+gcc -fsanitize=address test_heap_uaf.c -o uaf && ./uaf
+gcc -fsanitize=address test_heap_overflow.c -o heapof && ./heapof
+gcc -fsanitize=address test_stack_overflow.c -o stackof && ./stackof
+gcc -fsanitize=address test_global_overflow.c -o globalof && ./globalof
 
 ### Compile Command
 ```bash
