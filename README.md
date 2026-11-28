@@ -62,8 +62,5 @@ gcc -fsanitize=address test_heap_uaf.c -o uaf && ./uaf
 gcc -fsanitize=address test_heap_overflow.c -o heapof && ./heapof
 gcc -fsanitize=address test_stack_overflow.c -o stackof && ./stackof
 gcc -fsanitize=address test_global_overflow.c -o globalof && ./globalof
-
-### Compile Command
-```bash
-clang -fsanitize=address -g test_xxx.c -o test_xxx
-
+```
+> Environment: GCC with AddressSanitizer support. Each program will crash and print ASan error report.
