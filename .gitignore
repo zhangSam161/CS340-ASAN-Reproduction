@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.out
+# 临时文件与大文件
+*.log
+*.trace
+/build
