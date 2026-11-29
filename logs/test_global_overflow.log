@@ -1,0 +1,45 @@
+=== Running test_global_overflow ===
+=================================================================
+==662==ERROR: AddressSanitizer: global-buffer-overflow on address 0x56546384a0f0 at pc 0x56546384724b bp 0x7fffc4192970 sp 0x7fffc4192960
+WRITE of size 4 at 0x56546384a0f0 thread T0
+    #0 0x56546384724a in main /home/user/Doubao/chats/38457391622083586/team-repo/test_global_overflow.c:10
+    #1 0x7fbe50cd1d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    #2 0x7fbe50cd1e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
+    #3 0x565463847124 in _start (/home/user/Doubao/chats/38457391622083586/team-repo/globalof+0x1124)
+
+0x56546384a0f0 is located 0 bytes to the right of global variable 'g_buf' defined in 'test_global_overflow.c:3:5' (0x56546384a0e0) of size 16
+SUMMARY: AddressSanitizer: global-buffer-overflow /home/user/Doubao/chats/38457391622083586/team-repo/test_global_overflow.c:10 in main
+Shadow bytes around the buggy address:
+  0x0acb0c7013c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c7013d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c7013e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c7013f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c701400: 00 00 00 00 00 00 00 00 f9 f9 f9 f9 f9 f9 f9 f9
+=>0x0acb0c701410: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00[f9]f9
+  0x0acb0c701420: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c701430: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c701440: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c701450: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x0acb0c701460: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+  Shadow gap:              cc
+==662==ABORTING
+EXIT: 0

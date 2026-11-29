@@ -1,0 +1,24 @@
+=== Running test_memcpy_param_overlap ===
+=================================================================
+==666==ERROR: AddressSanitizer: memcpy-param-overlap: memory ranges [0x506000000028,0x506000000048) and [0x506000000020, 0x506000000040) overlap
+    #0 0x7f48ce5b61ed in __interceptor_memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827
+    #1 0x559844643332 in main /home/user/Doubao/chats/38457391622083586/team-repo/test_memcpy_param_overlap.c:26
+    #2 0x7f48ce37cd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    #3 0x7f48ce37ce3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f)
+    #4 0x5598446431c4 in _start (/home/user/Doubao/chats/38457391622083586/team-repo/memoverlap+0x11c4)
+
+0x506000000028 is located 8 bytes inside of 64-byte region [0x506000000020,0x506000000060)
+allocated by thread T0 here:
+    #0 0x7f48ce630887 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:145
+    #1 0x5598446432e8 in main /home/user/Doubao/chats/38457391622083586/team-repo/test_memcpy_param_overlap.c:23
+    #2 0x7f48ce37cd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+
+0x506000000020 is located 0 bytes inside of 64-byte region [0x506000000020,0x506000000060)
+allocated by thread T0 here:
+    #0 0x7f48ce630887 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:145
+    #1 0x5598446432e8 in main /home/user/Doubao/chats/38457391622083586/team-repo/test_memcpy_param_overlap.c:23
+    #2 0x7f48ce37cd8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+
+SUMMARY: AddressSanitizer: memcpy-param-overlap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:827 in __interceptor_memcpy
+==666==ABORTING
+EXIT: 0

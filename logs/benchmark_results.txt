@@ -1,0 +1,30 @@
+=== Benchmark Results ===
+
+Test: malloc/free intensive workload (1M iterations, 1000 int array)
+Compiler: GCC 11.4.0, -O2
+Platform: Ubuntu 22.04 LTS (x86_64)
+
+Plain (no ASan):
+  Run 1: 0.7722 s
+  Run 2: 0.7023 s
+  Run 3: 0.6892 s
+  Run 4: 0.6941 s
+  Run 5: 0.7090 s
+  Mean ± Std: 0.7134 ± 0.0338 s
+
+ASan:
+  Run 1: 2.3614 s
+  Run 2: 2.3626 s
+  Run 3: 2.3086 s
+  Run 4: 2.1658 s
+  Run 5: 2.1825 s
+  Mean ± Std: 2.2762 ± 0.0958 s
+
+Slowdown: 3.19x
+Overhead: 219%
+
+Paper reported: 1.73x (73% overhead)
+Our result: 3.19x (219% overhead)
+
+Note: Our test is a synthetic malloc-heavy workload, not SPEC CPU2006.
+The paper's 1.73x figure is the average across SPEC benchmarks.
